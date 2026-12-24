@@ -1,0 +1,30 @@
+from collections import deque
+
+goal = (1,2,3,4,5,6,7,8,0)
+
+def bfs(start):
+    q = deque([start])
+    visited = set()
+
+    while q:
+        s = q.popleft()
+
+        if s == goal:
+            print("Solution Found")
+            print(s)
+            return
+
+        if s in visited:
+            continue
+
+        visited.add(s)
+        i = s.index(0)
+
+        for j in [i-3, i+3, i-1, i+1]:
+            if 0 <= j < 9:
+                a = list(s)
+                a[i], a[j] = a[j], a[i]
+                q.append(tuple(a))
+
+start = (1,2,3,4,5,6,7,0,8)
+bfs(start)
